@@ -16,7 +16,7 @@ function checkCode() {
         
         // *การดำเนินการ: เปลี่ยนไปยังหน้าเว็บถัดไป*
         // แทนที่ 'next_page.html' ด้วย URL ของหน้าเว็บที่คุณต้องการให้ไป
-        window.location.href = "cake.html"; // ตัวอย่าง: ไปที่หน้า 'next_page.html'
+        window.location.href = "index/cake.html"; // ตัวอย่าง: ไปที่หน้า 'next_page.html'
         
     } else {
         // เงื่อนไขเป็นเท็จ (รหัสผิด)
