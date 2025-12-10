@@ -1,0 +1,224 @@
+*,
+*::before,
+*::after{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #eac285;
+}
+
+/* ภาชนะหลัก */
+.container {
+    width: 400px; /* ขนาดเดิม */
+    height: 400px; /* ขนาดเดิม */
+    background-color: #ffffff;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    top: 50%;
+    left: 50%;
+    border-radius: 8px;
+    box-shadow: 0 20px 45px rgba(120, 76, 10, 0.25);
+    /* เพิ่ม transition เพื่อให้ปรับขนาดอย่างนุ่มนวลถ้ามีการเปลี่ยนขนาด (ไม่บังคับ) */
+    transition: width 0.3s, height 0.3s, box-shadow 0.3s; 
+}
+.hbd{
+    padding: 1rem;
+    text-align: center;
+
+}
+
+.cake {
+    width: 100%;
+    position: absolute;
+    bottom: 60px;
+}
+
+/* ชั้นเค้ก */
+.bottom-layer,.top-layer,.middle-layer{
+    height: 80px;
+    width: 240px; /* ความกว้างเดิม */
+    position: relative;
+    margin: auto;
+    background-repeat: repeat;
+    background-size: 100% 100% ,60px 100px;
+    background-position: 28px 0;
+    background-image: linear-gradient(
+        transparent 50px,
+        #e3a953 50px,
+        #e3a953 60px,
+        transparent 60px
+    ),
+    radial-gradient(circle at 30px 5px, #713e16 30px,
+    #eac284 31px)
+    ;
+    /* เพิ่ม transition สำหรับความกว้าง */
+    transition: width 0.3s;
+}
+.middle-layer{
+    transform: scale(0.85);
+    top: 72px;
+    animation: rise-1 2s forwards;
+}
+
+@keyframes rise-1{
+    100% {
+        top: 7px;
+    }
+}
+.top-layer{
+    transform: scale(0.7);
+    top: 144px;
+    animation: rise-2 2s 2s forwards;
+}
+@keyframes rise-2{
+    100%{
+        top: 26px;
+    }
+}
+
+/* เทียน */
+.candle {
+    background: repeating-linear-gradient(
+        45deg,
+        #fd3018 0,
+        #fd3018 5px,
+        #ffa89e 5px,
+        #ffa89e 10px
+    );
+    height: 45px;
+    width: 15px;
+    position: absolute;
+    margin: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    animation: rise-3 1s 4s forwards;
+}
+@keyframes rise-3{
+    100%{
+        bottom: 202px;
+    }
+}
+
+.candle:after{
+    content: "";
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    background-color: #ffee54;
+    border-radius: 0 50% 50% 50%;
+    transform: scale(0) rotate(45deg);
+    bottom: 50px;
+    left: -0.5px;
+    animation: flame 1.5s 5s forwards;
+}
+@keyframes flame {
+    100%{
+        transform: scale(1) rotate(45deg);
+    }
+}
+
+/* ปุ่ม */
+.btn {
+    position: absolute;
+    margin: auto;
+    left: 46%; /* ปรับเพื่อให้อยู่ตรงกลางสัมพันธ์กับ body/viewport */
+    bottom: 70px;
+    background: #713e16;
+    padding: .5rem 1rem;
+    border-radius: 5px;
+    transition: .5s;
+    /* เพิ่ม left: 50%; และ transform สำหรับการจัดกึ่งกลางที่ดีขึ้น */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.btn:hover{
+    background: #e3a953;
+    box-shadow: 0 20px 45px rgba(120, 76, 10, 0.25);
+}
+
+.btn:hover a{
+    color: #713e16;
+}
+
+a{
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* --- Media Query สำหรับมือถือ (หน้าจอขนาดเล็กกว่า 600px) --- */
+@media (max-width: 600px) {
+    /* ปรับขนาด container ให้เล็กลง และใช้ความกว้างเต็มที่ของ viewport (แต่มี padding) */
+    .container {
+        width: 90vw; /* ใช้ 90% ของความกว้าง viewport */
+        max-width: 350px; /* ไม่ให้กว้างเกิน 350px บนอุปกรณ์ที่ใหญ่ขึ้น */
+        height: 350px;
+        /* ตำแหน่ง center ยังคงทำงานได้ดี */
+    }
+
+    /* ปรับขนาดชั้นเค้กให้เล็กลงตาม container */
+    .bottom-layer,.top-layer,.middle-layer{
+        width: 180px; /* ลดความกว้างของชั้นเค้ก */
+        height: 60px; /* ลดความสูงของชั้นเค้ก */
+        /* ปรับ background-size และ position เพื่อให้เข้ากับความกว้างใหม่ */
+        background-size: 100% 100% ,45px 75px; 
+        background-position: 21px 0;
+        background-image: linear-gradient(
+            transparent 35px, /* ปรับตำแหน่งครีมที่ขอบ */
+            #e3a953 35px,
+            #e3a953 45px,
+            transparent 45px
+        ),
+        radial-gradient(circle at 22.5px 3.5px, #713e16 22.5px, /* ปรับลายจุด */
+        #eac284 23.25px) 
+        ;
+    }
+
+    /* ปรับตำแหน่งของ middle-layer และ top-layer ให้เหมาะสมกับความสูงที่ลดลง */
+    .middle-layer{
+        top: 50px; /* ปรับค่าเริ่มต้นใหม่ */
+    }
+    @keyframes rise-1{
+        100% {
+            top: 5px; /* ปรับตำแหน่งสุดท้ายใหม่ */
+        }
+    }
+    .top-layer{
+        top: 100px; /* ปรับค่าเริ่มต้นใหม่ */
+    }
+    @keyframes rise-2{
+        100%{
+            top: 15px; /* ปรับตำแหน่งสุดท้ายใหม่ */
+        }
+    }
+
+    /* ปรับเทียนให้เล็กลงเล็กน้อย */
+    .candle {
+        height: 35px;
+        width: 12px;
+    }
+
+    /* ปรับตำแหน่งเทียนให้เหมาะสม */
+    @keyframes rise-3{
+        100%{
+            bottom: 160px; /* ปรับตำแหน่งสุดท้ายใหม่ให้อยู่บนสุดของเค้กที่เล็กลง */
+        }
+    }
+    
+    /* ปรับเปลวไฟ */
+    .candle:after{
+        height: 12px;
+        width: 12px;
+        bottom: 35px;
+    }
+
+    /* ปรับตำแหน่งปุ่ม */
+    .btn {
+        bottom: 40px; /* ขยับปุ่มขึ้นมาเล็กน้อย */
+        /* ไม่ต้องปรับ left และ transform เพราะตั้งไว้เป็น center แล้ว */
+    }
+}

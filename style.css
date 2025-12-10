@@ -1,0 +1,219 @@
+/* --- สไตล์เริ่มต้นสำหรับเดสก์ท็อป --- */
+
+body {
+    height: 100vh;
+    margin: 0;
+    background-color: #7b7887;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 500px;
+    height: 500px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    position: relative;
+}
+
+.pattern-1 {
+    background-color: #fec7c2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    justify-items: center;
+    align-items: center;
+    z-index: 3;
+    box-shadow: 4px 5px 5px 1px rgba(0, 0, 0, 0.24);
+}
+.pattern-2 {
+    background-color: #a1dddd;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    justify-items: center;
+    align-items: center;
+    z-index: 2;
+    box-shadow: 4px 5px 5px 1px rgba(0, 0, 0, 0.24);
+}
+.pattern-3 {
+    background-color: #dbd3ea;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    justify-items: center;
+    align-items: center;
+}
+
+.circle {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+}
+
+.circle-2 {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+}
+
+.circle-3 {
+    width: 42px;
+    height: 42px;
+    background: white;
+    border-radius: 50%;
+}
+
+/* สไตล์สำหรับ Cartel (Desktop) */
+.cartel {
+    width: 250px;
+    height: 100px;
+    position: absolute;
+    z-index: 7;
+    top: 40%;
+    left: 122px;
+    background: white;
+    color: #c39f65;
+    text-transform: uppercase;
+    font-size: 8px;
+    font-family: "Roboto", sans-serif;
+    box-shadow: 0px 3px 5px 0px rgba(0, 0, 0, 0.24);
+}
+/* การจัด Nested Styles ใน CSS ปกติจะใช้ SASS/LESS แต่ถ้าเป็น CSS ธรรมดาต้องแยกออกมา */
+.cartel h1 {
+    text-align: center;
+    padding: 0;
+    margin: .5rem 0;
+}
+.cartel .input-btn{
+    text-align: center;
+    justify-content: center;
+}
+.cartel span {
+    font-weight: bold;
+}
+.cartel .border-cartel {
+    position: relative;
+    width: 230px;
+    height: 80px;
+    border: 2px solid #c39f65;
+    top: 8px;
+    left: 8px;
+    align-items: center;
+    justify-items: center;
+    
+}
+.cartel button{
+    margin: 0 6px ;
+    padding: .5em;
+    border-radius: 10px;
+    border: 0;
+    background-color: rgb(255, 56, 86);
+    letter-spacing: 1.5px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    box-shadow: rgb(201, 46, 70) 0px 10px 0px 0px;
+    color: hsl(0, 0%, 100%);
+    cursor: pointer;
+}
+
+.cartel button:hover {
+    box-shadow: rgb(201, 46, 70) 0px 7px 0px 0px;
+}
+
+.cartel button:active {
+    background-color: rgb(255, 56, 86);
+    box-shadow: rgb(201, 46, 70) 0px 0px 0px 0px;
+    transform: translateY(5px);
+    transition: 200ms;
+}
+
+.border-cartel input {
+    background-color: #eee;
+    border: none;
+    padding: .5rem;
+    font-size: .5rem;
+    width: 8rem;
+    border-radius: 1rem;
+    color: lightcoral;
+    box-shadow: 0 0.4rem #dfd9d9;
+    cursor: pointer;
+}
+
+.border-cartel input:focus {
+    outline-color: lightcoral;
+}
+
+/* --- RESPONSIVE STYLES FOR MOBILE (เมื่อความกว้างจอไม่เกิน 550px) --- */
+@media (max-width: 550px) {
+
+    .container {
+        /* ปรับให้ใช้ความกว้าง/สูงเต็ม viewport บนมือถือ */
+        width: 100vw; 
+        height: 100vh;
+        /* เปลี่ยน Grid Layout จาก 3 คอลัมน์ เป็น 3 แถวซ้อนกัน */
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 1fr); 
+    }
+
+    /* ปรับ Patterns ให้เต็มพื้นที่และเรียบง่ายขึ้น */
+    .pattern-1, .pattern-2, .pattern-3 {
+        box-shadow: none; /* ลบ Shadow ออกเมื่อซ้อนกันในแนวตั้ง */
+        grid-template-columns: repeat(6, 1fr); 
+        grid-template-rows: repeat(auto-fit, 1fr);
+    }
+    
+    /* ปรับตำแหน่งและขนาด Cartel */
+    .cartel {
+        width: 90%; /* ให้ความกว้าง 90% ของหน้าจอมือถือ */
+        height: auto; /* ความสูงยืดหยุ่นตามเนื้อหา */
+        top: 50%; /* เลื่อนลงมาอยู่ตรงกลางแนวตั้ง */
+        left: 50%; /* เลื่อนมาอยู่ตรงกลางแนวนอน */
+        transform: translate(-50%, -50%); /* จัดตำแหน่งกึ่งกลางที่สมบูรณ์แบบ */
+        padding: 0;
+        font-size: 10px; /* ขยายขนาด font-size พื้นฐาน */
+    }
+
+    .cartel h1 {
+        font-size: 1.5rem; /* ขยาย font headline ให้ใหญ่ขึ้นอ่านง่าย */
+        margin: 0.8rem 0 0.5rem 0;
+    }
+
+    .cartel .border-cartel {
+        width: 90%; /* ปรับขนาดกรอบใน */
+        height: auto;
+        /* จัดกึ่งกลางใหม่ */
+        margin: 5px auto 10px auto; 
+        left: 0;
+        top: 0;
+        padding: 5px 0;
+        display: block; /* แก้ไขปัญหาการจัดเรียงภายใน */
+    }
+
+    /* ปรับ input และ button */
+    .border-cartel input {
+        width: 60%;
+        font-size: 0.8rem;
+        padding: 0.8rem;
+    }
+    
+    .cartel button {
+        font-size: 0.8rem;
+        padding: 0.8rem 1rem;
+        box-shadow: rgb(201, 46, 70) 0px 5px 0px 0px; /* ลดความลึก 3D */
+    }
+
+    .cartel button:active {
+        transform: translateY(3px); /* ลดระยะยุบตัว */
+    }
+    
+    /* ข้อความแจ้งเตือน (message) */
+    #message {
+        font-size: 1.2rem;
+        margin-top: 5px;
+        margin-bottom: 10px;
+    }
+}
